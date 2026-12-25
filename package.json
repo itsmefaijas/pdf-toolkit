@@ -1,0 +1,1 @@
+{ "name": "pdf-toolkit", "version": "1.0.0", "private": true, "description": "In-browser PDF merge, organise, split and photos-to-PDF using pdf-lib", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF Toolkit — merge, split, rotate and make PDFs in your browser</title>
+<meta name="description" content="Free PDF tools that never upload your files: merge PDFs, pick and reorder pages, rotate, split into parts, and turn photos into a PDF. Runs fully in your browser.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>PDF Toolkit</h1><p>Merge, organise, split and create PDFs. Files never leave your device.</p></header>
+<main>
+<section class="card">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="merge" aria-selected="true" type="button">Merge</button>
+    <button role="tab" data-tab="organise" aria-selected="false" type="button">Organise pages</button>
+    <button role="tab" data-tab="split" aria-selected="false" type="button">Split</button>
+    <button role="tab" data-tab="images" aria-selected="false" type="button">Photos to PDF</button>
+  </div>
+
+  <div data-panel="merge">
+    <label class="field">Add PDFs (in the order you want)<input id="mFiles" type="file" accept="application/pdf" multiple></label>
+    <ul class="list" id="mList"></ul>
+    <button class="primary" id="mGo" type="button" disabled>Merge and download</button>
+  </div>
+
+  <div data-panel="organise" hidden>
+    <label class="field">Open a PDF<input id="oFile" type="file" accept="application/pdf"></label>
+    <div class="row"><label class="field">Keep pages (optional)<input id="oKeep" placeholder="e.g. 1-3, 5, 8-"></label><button id="oApply" type="button" disabled>Apply</button><button id="oRotAll" type="button" disabled>Rotate all ↻</button><button id="oReverse" type="button" disabled>Reverse order</button></div>
+    <ul class="pages" id="oPages"></ul>
+    <button class="primary" id="oGo" type="button" disabled>Save new PDF</button>
+  </div>
+
+  <div data-panel="split" hidden>
+    <label class="field">Open a PDF<input id="sFile" type="file" accept="application/pdf"></label>
+    <div class="row">
+      <label class="field">Split<select id="sMode"><option value="every">Every N pages</option><option value="ranges">By ranges</option></select></label>
+      <label class="field">N pages, or ranges like <code>1-3; 4-10</code><input id="sVal" value="1"></label>
+    </div>
+    <button class="primary" id="sGo" type="button" disabled>Split and download ZIP</button>
+  </div>
+
+  <div data-panel="images" hidden>
+    <label class="field">Add photos (JPG or PNG)<input id="iFiles" type="file" accept="image/jpeg,image/png" multiple></label>
+    <ul class="list" id="iList"></ul>
+    <div class="row">
+      <label class="field">Page size<select id="iSize"><option value="a4">A4</option><option value="letter">Letter</option><option value="fit">Same as photo</option></select></label>
+      <label class="field">Margin<select id="iMargin"><option value="0">None</option><option value="18" selected>Small</option><option value="36">Large</option></select></label>
+    </div>
+    <button class="primary" id="iGo" type="button" disabled>Make PDF</button>
+  </div>
+  <p class="note" id="msg" aria-live="polite"></p>
+</section>
+<p class="note">Password-protected PDFs may not open. Big files can take a few seconds.</p>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/pdf-toolkit">Source on GitHub</a> · MIT · uses <a href="https://pdf-lib.js.org">pdf-lib</a> (MIT)</footer>
+<script src="vendor/pdf-lib.min.js"></script><script src="zip.js"></script><script src="tool.js"></script><script src="app.js"></script>
+</body></html>
