@@ -29,3 +29,22 @@ test('merge, rebuild, split, images', async () => {
   const ip = await T.imagesToPdf([{ bytes: PNG, type: 'image/png' }], 'a4', 36); const id = await PDFDocument.load(ip);
   assert.equal(Math.round(id.getPage(0).getWidth()), 842);
 });
+
+test('page number helpers', () => {
+  assert.equal(T.pageLabel(3, 10, 'page-n-of-total'), 'Page 3 of 10'); assert.equal(T.pageLabel(3, 10, 'n-of-total'), '3 / 10'); assert.equal(T.pageLabel(3, 10), '3');
+  assert.deepEqual(T.textSpot(600, 800, 100, 10, 'bc', 28), { x: 250, y: 28 }); assert.deepEqual(T.textSpot(600, 800, 100, 10, 'tr', 20), { x: 480, y: 770 });
+  assert.equal(T.paperName(595.28, 841.89), 'A4'); assert.equal(T.paperName(792, 612), 'Letter landscape'); assert.equal(T.paperName(300, 400), '106×141 mm');
+});
+
+test('numbers, stamp, info, blank pages on real PDFs', async () => {
+  const src = await make(3);
+  const fontsOn = async b => { const d = await PDFDocument.load(b); return d.getPages().map(p => !!p.node.Resources() && !!p.node.Resources().lookup(require('../vendor/pdf-lib.min.js').PDFName.of('Font'))); };
+  assert.deepEqual(await fontsOn(await T.addPageNumbers(src, { fmt: 'page-n-of-total', skipFirst: true })), [false, true, true]);
+  assert.deepEqual(await fontsOn(await T.stamp(src, 'COPY', { pages: [1] })), [false, true, false]);
+  const withInfo = await T.setInfo(src, { title: 'Quote 104', author: 'Faijas', keywords: 'quote, oman' });
+  const i = await T.getInfo(withInfo); assert.equal(i.title, 'Quote 104'); assert.equal(i.author, 'Faijas'); assert.equal(i.keywords, 'quote oman'); assert.equal(i.pages, 3);
+  const cleared = await T.getInfo(await T.setInfo(withInfo, {}, true)); assert.equal(cleared.title, ''); assert.equal(cleared.author, ''); assert.equal(cleared.producer, '');
+  assert.equal(await T.count(await T.insertBlank(src, 'after-each')), 6);
+  const one = await PDFDocument.load(await T.insertBlank(src, 1)); assert.equal(one.getPageCount(), 4); assert.equal(Math.round(one.getPage(1).getWidth()), 300);
+  assert.equal(await T.count(await T.insertBlank(src, 'end')), 4);
+});

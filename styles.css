@@ -101,3 +101,6 @@ footer a{color:var(--blue);font-weight:600}
 .pages li{border:1px solid rgba(127,127,127,.35);border-radius:.5rem;padding:.5rem;text-align:center;font-size:.85rem}
 .pages .sheet{width:3.2rem;height:4.4rem;margin:.2rem auto .4rem;background:#fff;color:#0B1F33;border:1px solid #ccc;border-radius:.2rem;display:flex;align-items:center;justify-content:center;font-weight:700;transition:transform .2s}
 .pages li button{padding:.1rem .4rem;font-size:.8rem}
+
+/* v3 features */
+.tabs{flex-wrap:wrap}

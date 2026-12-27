@@ -21,6 +21,9 @@
     <button role="tab" data-tab="organise" aria-selected="false" type="button">Organise pages</button>
     <button role="tab" data-tab="split" aria-selected="false" type="button">Split</button>
     <button role="tab" data-tab="images" aria-selected="false" type="button">Photos to PDF</button>
+    <button role="tab" data-tab="numbers" aria-selected="false" type="button">Page numbers</button>
+    <button role="tab" data-tab="stamp" aria-selected="false" type="button">Stamp</button>
+    <button role="tab" data-tab="info" aria-selected="false" type="button">Details</button>
   </div>
 
   <div data-panel="merge">
@@ -33,6 +36,7 @@
     <label class="field">Open a PDF<input id="oFile" type="file" accept="application/pdf"></label>
     <div class="row"><label class="field">Keep pages (optional)<input id="oKeep" placeholder="e.g. 1-3, 5, 8-"></label><button id="oApply" type="button" disabled>Apply</button><button id="oRotAll" type="button" disabled>Rotate all ↻</button><button id="oReverse" type="button" disabled>Reverse order</button></div>
     <ul class="pages" id="oPages"></ul>
+    <div class="row"><label class="field">Add blank pages<select id="oBlank"><option value="end">At the end</option><option value="after-each">After every page (for writing notes)</option><option value="1">After page 1</option></select></label><button id="oBlankGo" type="button" disabled>Add and save</button></div>
     <button class="primary" id="oGo" type="button" disabled>Save new PDF</button>
   </div>
 
@@ -53,6 +57,40 @@
       <label class="field">Margin<select id="iMargin"><option value="0">None</option><option value="18" selected>Small</option><option value="36">Large</option></select></label>
     </div>
     <button class="primary" id="iGo" type="button" disabled>Make PDF</button>
+  </div>
+  <div data-panel="numbers" hidden>
+    <label class="field">Open a PDF<input id="nFile" type="file" accept="application/pdf"></label>
+    <div class="row">
+      <label class="field">Style<select id="nFmt"><option value="n">3</option><option value="n-of-total">3 / 10</option><option value="page-n">Page 3</option><option value="page-n-of-total" selected>Page 3 of 10</option></select></label>
+      <label class="field">Where<select id="nPos"><option value="bc">Bottom centre</option><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tc">Top centre</option><option value="tr">Top right</option></select></label>
+      <label class="field">Size<select id="nSize"><option>8</option><option selected>10</option><option>12</option><option>14</option></select></label>
+      <label class="field">Start at<input id="nStart" type="number" min="1" value="1"></label>
+      <label class="field"><span><input id="nSkip" type="checkbox"> No number on the cover page</span></label>
+    </div>
+    <button class="primary" id="nGo" type="button" disabled>Add numbers and download</button>
+  </div>
+
+  <div data-panel="stamp" hidden>
+    <label class="field">Open a PDF<input id="tFile" type="file" accept="application/pdf"></label>
+    <div class="row">
+      <label class="field">Word<input id="tText" value="COPY" list="tWords" maxlength="30"></label>
+      <datalist id="tWords"><option>COPY</option><option>PAID</option><option>DRAFT</option><option>CONFIDENTIAL</option><option>SAMPLE</option><option>CANCELLED</option><option>APPROVED</option></datalist>
+      <label class="field">Colour<select id="tColor"><option value="red">Red</option><option value="grey">Grey</option><option value="blue">Blue</option><option value="green">Green</option></select></label>
+      <label class="field">Strength<select id="tOp"><option value="0.12">Light</option><option value="0.2" selected>Medium</option><option value="0.35">Strong</option></select></label>
+      <label class="field">Pages (blank = all)<input id="tPages" placeholder="e.g. 1, 3-4"></label>
+    </div>
+    <button class="primary" id="tGo" type="button" disabled>Stamp and download</button>
+  </div>
+
+  <div data-panel="info" hidden>
+    <label class="field">Open a PDF<input id="dFile" type="file" accept="application/pdf"></label>
+    <p class="note" id="dSummary"></p>
+    <div class="row">
+      <label class="field">Title<input id="dTitle"></label><label class="field">Author<input id="dAuthor"></label>
+      <label class="field">Subject<input id="dSubject"></label><label class="field">Keywords (comma separated)<input id="dKeywords"></label>
+    </div>
+    <p class="note" id="dTool"></p>
+    <div class="row"><button class="primary" id="dGo" type="button" disabled>Save with these details</button><button id="dClear" type="button" disabled>Remove all details</button></div>
   </div>
   <p class="note" id="msg" aria-live="polite"></p>
 </section>
