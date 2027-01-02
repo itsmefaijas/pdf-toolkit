@@ -33,4 +33,4 @@ Open `index.html`. Tests: `node --test` (they build real PDFs).
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe
